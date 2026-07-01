@@ -1,0 +1,88 @@
+{% extends "auth_base.html" %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center px-4 bg-black relative overflow-hidden">
+
+    <!-- Background glow -->
+    <div class="absolute inset-0">
+        <div class="absolute w-[600px] h-[600px] bg-emerald-500/20 blur-[120px] top-[-200px] left-[-200px]"></div>
+        <div class="absolute w-[500px] h-[500px] bg-cyan-500/20 blur-[120px] bottom-[-200px] right-[-200px]"></div>
+    </div>
+
+    <!-- Card -->
+    <div class="relative w-full max-w-md">
+
+        <!-- Neon border wrapper -->
+        <div class="p-[1px] rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-500 shadow-2xl">
+
+            <div class="bg-zinc-950/90 backdrop-blur-xl rounded-2xl p-8 border border-zinc-800">
+
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold tracking-widest text-white uppercase">
+                        AUTH LOGIN
+                    </h1>
+
+                </div>
+
+                <form method="post" class="space-y-5">
+                    {% csrf_token %}
+
+                    <!-- Username -->
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-zinc-400">Username</label>
+                        <input type="text" name="username"
+                               class="mt-2 w-full bg-black/60 border border-zinc-800 text-white px-4 py-3 rounded-lg
+                                      focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/30
+                                      transition shadow-inner">
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-zinc-400">Password</label>
+                        <input type="password" name="password"
+                               class="mt-2 w-full bg-black/60 border border-zinc-800 text-white px-4 py-3 rounded-lg
+                                      focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30
+                                      transition shadow-inner">
+                    </div>
+
+                    <!-- Login -->
+                    <button type="submit"
+                            class="w-full relative group overflow-hidden rounded-lg py-3 font-bold tracking-widest uppercase text-black bg-emerald-400">
+
+                        <span class="relative z-10">Enter System</span>
+
+                        <!-- hover glow -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-300 opacity-0 group-hover:opacity-100 blur transition"></div>
+                    </button>
+
+                </form>
+
+                <!-- Divider -->
+                <div class="my-6 flex items-center gap-4">
+                    <div class="h-px flex-1 bg-zinc-800"></div>
+                    <span class="text-[10px] tracking-widest text-zinc-500">OR</span>
+                    <div class="h-px flex-1 bg-zinc-800"></div>
+                </div>
+
+                <!-- Register -->
+                <a href="{% url 'register' %}"
+                   class="block text-center w-full py-3 rounded-lg border border-zinc-800 text-white
+                          hover:border-purple-400 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]
+                          transition tracking-widest uppercase text-sm">
+                    Create Account
+                </a>
+
+                <!-- footer hint -->
+                <p class="text-center text-[10px] text-zinc-600 mt-6 tracking-widest">
+                    SECURE CONNECTION ESTABLISHED
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

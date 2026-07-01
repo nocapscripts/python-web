@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SYSTEM ACCESS{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Scanlines */
+        .scanlines::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.03),
+                rgba(255,255,255,0.03) 1px,
+                transparent 1px,
+                transparent 5px
+            );
+            pointer-events: none;
+        }
+
+        /* Neon pulse */
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.25; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(1.08); }
+        }
+
+        .glow {
+            animation: glowPulse 6s ease-in-out infinite;
+        }
+
+        /* subtle flicker (NoPixel vibe) */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+            52% { opacity: 1; }
+        }
+
+        .flicker {
+            animation: flicker 3s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white overflow-hidden">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 scanlines">
+
+    <!-- neon orbs -->
+    <div class="absolute w-[650px] h-[650px] bg-emerald-500/20 blur-[150px] top-[-250px] left-[-250px] glow"></div>
+    <div class="absolute w-[550px] h-[550px] bg-cyan-500/20 blur-[150px] bottom-[-250px] right-[-250px] glow"></div>
+    <div class="absolute w-[450px] h-[450px] bg-purple-500/10 blur-[140px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+</div>
+
+<!-- MAIN WRAPPER -->
+<div class="relative min-h-screen flex items-center justify-center px-4">
+
+    <div class="w-full max-w-md">
+
+        <!-- NEON FRAME -->
+        <div class="p-[1px] rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-500
+                    shadow-[0_0_50px_rgba(34,211,238,0.15)]">
+
+            <!-- PANEL -->
+            <div class="rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-zinc-900 p-8">
+
+                <!-- HEADER -->
+                <div class="text-center mb-6 flicker">
+
+                    <div class="text-xs tracking-[0.4em] text-emerald-400 uppercase">
+                        Secure Connection Established
+                    </div>
+
+
+
+                    <div class="mt-4 h-px w-full bg-gradient-to-r from-transparent via-zinc-700 to-transparent"></div>
+
+                </div>
+
+                <!-- CONTENT AREA -->
+                <div>
+                    {% block content %}{% endblock %}
+                </div>
+
+                <!-- FOOTER -->
+                <div class="mt-6 text-center text-[10px] tracking-[0.35em] text-zinc-600 uppercase">
+                    {% now "Y" %} • NODE ONLINE • ENCRYPTED SESSION ACTIVE
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

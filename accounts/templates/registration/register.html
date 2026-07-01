@@ -1,0 +1,102 @@
+{% extends "auth_base.html" %}
+
+{% block title %}REGISTER{% endblock %}
+
+{% block content %}
+
+<!-- MINI HEADER -->
+<div class="text-center mb-5">
+
+    <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center
+                rounded-full bg-purple-500/10 border border-purple-400/30
+                shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="h-5 w-5 text-purple-400"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor"
+             stroke-width="2">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+
+    </div>
+
+    <h1 class="text-lg font-bold tracking-[0.3em] uppercase text-white">
+        Create Identity
+    </h1>
+
+    <p class="text-[10px] text-zinc-500 tracking-[0.35em] uppercase mt-1">
+        Secure Registration Node
+    </p>
+
+</div>
+
+<!-- SINGLE PANEL FORM (NO GRID, NO LAYOUT COMPLEXITY) -->
+<form method="post" class="space-y-4">
+    {% csrf_token %}
+
+    <div class="space-y-4
+                [&>p]:space-y-1
+
+                [&>p>label]:block
+                [&>p>label]:text-[10px]
+                [&>p>label]:tracking-[0.4em]
+                [&>p>label]:uppercase
+                [&>p>label]:text-zinc-400
+
+                [&>p>input]:w-full
+                [&>p>input]:bg-black/60
+                [&>p>input]:border
+                [&>p>input]:border-zinc-800
+                [&>p>input]:rounded-md
+                [&>p>input]:px-3
+                [&>p>input]:py-2
+                [&>p>input]:text-white
+                [&>p>input]:text-sm
+                [&>p>input]:tracking-wider
+
+                [&>p>input]:focus:outline-none
+                [&>p>input]:focus:border-purple-400
+                [&>p>input]:focus:ring-2
+                [&>p>input]:focus:ring-purple-500/20
+                [&>p>input]:transition">
+
+        {{ form.as_p }}
+
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="submit"
+            class="w-full relative overflow-hidden py-2.5 rounded-md font-bold
+                   tracking-[0.35em] uppercase text-black text-sm
+                   bg-purple-500 hover:bg-purple-400 transition">
+
+        <span class="relative z-10">Register</span>
+
+        <div class="absolute inset-0 opacity-0 hover:opacity-100 transition
+                    bg-gradient-to-r from-purple-300 via-pink-300 to-cyan-300 blur"></div>
+
+    </button>
+
+</form>
+
+<!-- FOOTER ACTION -->
+<div class="mt-5 text-center">
+
+    <div class="h-px bg-zinc-800 mb-4"></div>
+
+    <a href="{% url 'login' %}"
+       class="text-[11px] tracking-[0.35em] uppercase text-zinc-400
+              hover:text-emerald-400 transition">
+
+        Back to Login
+
+    </a>
+
+</div>
+
+{% endblock %}

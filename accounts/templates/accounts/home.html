@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block body %}
+<nav class="sticky top-0 z-50 border-b border-zinc-700 bg-zinc-900/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 font-bold text-white shadow-lg">
+                A
+            </div>
+
+            <div>
+                <h1 class="font-bold text-white">Simple Login</h1>
+                <p class="text-xs text-zinc-400">Django Authentication</p>
+            </div>
+        </a>
+
+        <!-- Navigation -->
+        <div class="hidden items-center gap-6 md:flex">
+            <a href="{% url 'home' %}" class="text-zinc-300 transition hover:text-emerald-400">
+                Dashboard
+            </a>
+
+            <a href="{% url 'test' %}" class="text-zinc-300 transition hover:text-emerald-400">
+                Test
+            </a>
+
+            <a href="#" class="text-zinc-300 transition hover:text-emerald-400">
+                Settings
+            </a>
+        </div>
+
+        <!-- User -->
+        <div class="flex items-center gap-4">
+            <div class="hidden text-right md:block">
+                <p class="text-sm font-semibold text-white">
+                    {{ user.username }}
+                </p>
+                <p class="text-xs text-zinc-400">
+                    Logged In
+                </p>
+            </div>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 font-bold text-white">
+                {{ user.username|first|upper }}
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button
+                    class="rounded-lg border border-red-500 px-4 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500 hover:text-white">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </div>
+</nav>
+
+<main>
+test
+</main>
+{% endblock %}
